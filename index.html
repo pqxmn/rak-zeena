@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Kanit', sans-serif;
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            display: none; /* ซ่อนหน้าไว้ก่อน */
+        }
+        .active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { color: #ff4d6d; }
+        p { color: #555; line-height: 1.6; }
+        
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px;
+        }
+        .btn-next { background-color: #ff4d6d; color: white; }
+        .btn-yes { background-color: #4caf50; color: white; }
+        .btn-no { background-color: #f44336; color: white; }
+
+        #timer { font-size: 24px; font-weight: bold; color: #ff4d6d; margin: 20px 0; }
+        .lyrics { font-style: italic; color: #777; margin: 20px 0; }
+        iframe { border-radius: 15px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container active">
+        <h1>ว้าวว้าวว้าว</h1>
+        <div id="timer">กำลังคำนวณ...</div>
+        <button class="btn-next" onclick="nextPage(2)">ไปหน้าถัดไป ❤️</button>
+    </div>
+
+    <div id="page2" class="container">
+        <h1>ให้เธอคับ อิอิ</h1>
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/I_wl4yurk1U" frameborder="0" allowfullscreen></iframe>
+        <div class="lyrics">
+            “ ก็อาจไม่เห็นได้ด้วยตา แต่รับรู้ด้วยใจ<br>
+            จะโคจรอยู่ที่ใด แต่ยังคิดถึงทุกนาที<br>
+            เพราะคำว่ารักใช่ไหม<br>
+            ดึงดูดใจให้เราขยับเข้าใกล้กัน<br>
+            ถึงจะเป็นดาวพลูโต ก็ไม่ได้ไกลเท่าไร “
+        </div>
+        <button class="btn-next" onclick="nextPage(3)">หน้าต่อไป</button>
+    </div>
+
+    <div id="page3" class="container">
+        <h1>ซีน่ารักเค้าม้ายยย</h1>
+        <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 150px;">
+            <button id="yesBtn" class="btn-yes" onclick="nextPage(4)">รัก</button>
+            <button id="noBtn" class="btn-no" onclick="shrinkNo()">ไม่รัก</button>
+        </div>
+    </div>
+
+    <div id="page4" class="container">
+        <h1>เย้้้</h1>
+        <p style="font-size: 22px; color: #ff4d6d;">"เค้ารักซีน่ามากกว่า มากกว่ามากๆๆๆๆๆๆๆๆ"</p>
+    </div>
+
+    <script>
+        // เปลี่ยนหน้า
+        function nextPage(pageNum) {
+            document.querySelectorAll('.container').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        // ระบบนับเวลา (เริ่ม 6 กันยายน 2568)
+        function updateTimer() {
+            const startDate = new Date("2025-09-06T00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            if (diff < 0) {
+                document.getElementById("timer").innerHTML = "ยังไม่ถึงวันที่ 6 ก.ย. 2568";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = 
+                `${days} วัน ${hours} ชม. ${minutes} นาที ${seconds} วินาที`;
+        }
+        setInterval(updateTimer, 1000);
+
+        // ระบบปุ่ม รัก/ไม่รัก
+        let yesSize = 18;
+        let noSize = 18;
+        function shrinkNo() {
+            yesSize += 15; // เพิ่มขนาดปุ่มรัก
+            noSize -= 2;   // ลดขนาดปุ่มไม่รัก
+            
+            document.getElementById('yesBtn').style.fontSize = yesSize + 'px';
+            document.getElementById('yesBtn').style.padding = (yesSize/2) + 'px ' + (yesSize) + 'px';
+            
+            if (noSize > 5) {
+                document.getElementById('noBtn').style.fontSize = noSize + 'px';
+                document.getElementById('noBtn').style.padding = (noSize/2) + 'px ' + (noSize) + 'px';
+            } else {
+                document.getElementById('noBtn').style.display = 'none'; // หายไปเลยถ้าเล็กเกิน
+            }
+        }
+    </script>
+</body>
+</html>
